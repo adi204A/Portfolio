@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aditya Chauhan - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com">
+    <script type="text/javascript">
+    (function (l) {
+      if (l.search[1] === "/") {
+        var decoded = l.search
+          .slice(1)
+          .split("&")
+          .map(function (s) {
+            return s.replace(/~and~/g, "&");
+          })
+          .join("?");
+        window.history.replaceState(
+          null,
+          null,
+          l.pathname.slice(0, -1) + decoded + l.hash
+        );
+      }
+    })(window.location);
+  </script>
+  </script>
+  <style>
+    /* Custom animations */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    html { scroll-behavior: smooth; }
+    .nav-link { position: relative; transition: color 0.3s ease; }
+    .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -2px; left: 0; background-color: #38b2ac; transition: width 0.3s ease; }
+    .nav-link:hover::after { width: 100%; }
+    .card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card:hover { transform: scale(1.03); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); }
+    .typewriter { display: inline-block; overflow: hidden; border-right: 0.15em solid white; white-space: nowrap; animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite; }
+    @keyframes typing { from { width: 0; } to { width: 100%; } }
+    @keyframes blink-caret { from, to { border-color: transparent; } 50% { border-color: white; } }
+    #back-to-top { position: fixed; bottom: 20px; right: 20px; background-color: #38a4b2; color: white; padding: 10px 15px; border-radius: 50%; display: none; cursor: pointer; transition: opacity 0.3s ease; }
+    #back-to-top:hover { opacity: 0.8; }
+    .pattern-bg { background-image: linear-gradient(45deg, rgba(0, 0, 0, 0.02) 25%, transparent 25%, transparent 50%, rgba(0, 0, 0, 0.02) 50%, rgba(0, 0, 0, 0.02) 75%, transparent 75%, transparent); background-size: 20px 20px; }
+    #form-message { display: none; margin-top: 1rem; padding: 0.5rem 1rem; border-radius: 0.5rem; background-color: #d1fae5; color: #065f46; }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+  <!-- Navigation -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <h1 class="text-2xl font-bold text-teal-500">Aditya Chauhan</h1>
+        </div>
+        <div class="flex items-center space-x-6">
+          <a href="#home" class="nav-link text-gray-600 hover:text-teal-500">Home</a>
+          <a href="#about" class="nav-link text-gray-600 hover:text-teal-500">About</a>
+          <a href="#skills" class="nav-link text-gray-600 hover:text-teal-500">Skills</a>
+          <a href="#experience" class="nav-link text-gray-600 hover:text-teal-500">Experience</a>
+          <a href="#projects" class="nav-link text-gray-600 hover:text-teal-500">Projects</a>
+          <a href="#achievements" class="nav-link text-gray-600 hover:text-teal-500">Achievements</a>
+          <a href="#gallery" class="nav-link text-gray-600 hover:text-teal-500">Gallery</a>
+          <a href="#contact" class="nav-link text-gray-600 hover:text-teal-500">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative min-h-screen flex items-center bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
+    <div class="absolute inset-0 bg-black opacity-20"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in">
+      <img src="abhit.png" alt="Your Name" class="w-32 h-32 md:w-40 md:h-40 rounded-full mx-auto mb-6 border-4 border-white shadow-lg">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Welcome, I'm Aditya Chauhan</h2>
+      <p class="text-xl md:text-2xl mb-6 typewriter">B.Tech. CSE (DS) | Machine Learning Engineer | Data Scientist</p>
+      <p class="text-lg max-w-2xl mx-auto mb-8">Passionate about building AI-driven solutions for predictive maintenance, medical image analysis, and generative modeling.</p>
+      <div class="space-x-4">
+        <a href="https://www.linkedin.com/in/meabhitchauhan/" target="_blank" class="inline-block bg-teal-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-teal-600">View LinkedIn</a>
+        <a href="rest.pdf" target="_blank" class="inline-block bg-white text-teal-500 px-6 py-3 rounded-lg font-semibold hover:bg-gray-200">Download Resume</a>
+      </div>
+    </div>
+  </section>
+<!-- About Section -->
+  <section id="about" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-center mb-12 fade-in">About Me</h2>
+      <div class="flex flex-col md:flex-row items-center gap-8 fade-in">
+        <div class="md:w-1/2">
+          <p class="text-lg">I’m a B.Tech. (Hons) CSE student specializing in Data Science, now working as a Full Stack Developer. I build both frontend and backend of web applications using JavaScript, Node.js, Express, React, and databases like MongoDB and SQL. I enjoy creating clean, responsive, and functional applications and aim to develop real-world solutions that are fast and reliable.</p>
+        </div>
+        <div class="md:w-1/2">
+          <h3 class="text-xl font-semibold mb-4">Education</h3>
+          <ul class="space-y-4">
+            <li>
+              <p class="font-medium">B.Tech. CSE (DS), NIET </p>
+              <p class="text-gray-600">2025 - Present | CGPA: 6.5</p>
+            </li>
+            <li>
+              <p class="font-medium">12th, Holy Angels Public School (CBSE)</p>
+              <p class="text-gray-600">2021 | 63%</p>
+            </li>
+            <li>
+              <!--<p class="font-medium">10th, S.B.T Public School (CBSE)</p>
+              <p class="text-gray-600">2019 | 80%</p> -->
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  
+<section id="skills" class="py-16 pattern-bg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-center mb-12 fade-in">Skills</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="bg-white p-6 rounded-lg shadow-md card fade-in">
+        <h3 class="text-xl font-semibold mb-2 text-teal-600">Programming & Libraries</h3>
+        <p>Java, Python (NumPy, Pandas, Matplotlib, Seaborn, Scikit-learn, TensorFlow, PyTorch, OpenCV), SQL</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-md card fade-in">
+        <h3 class="text-xl font-semibold mb-2 text-teal-600">Full Stack Developer</h3>
+        <p>Front-end (HTML, CSS, JavaScript) and back-end (Python, Java, Node.js) programming languages, database management (SQL, NoSQL), and version control (Git)</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-md card fade-in">
+        <h3 class="text-xl font-semibold mb-2 text-teal-600">AI/ML Core Concepts</h3>
+        <p>Statistics, Data Structures, ML (XGBoost), Deep Learning (CNN, LSTM, GANs), NLP</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-md card fade-in">
+        <h3 class="text-xl font-semibold mb-2 text-teal-600">Data Handling & Processing</h3>
+        <p>Data Cleaning, EDA, Feature Engineering, Web Scraping, Visualization</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-md card fade-in">
+        <h3 class="text-xl font-semibold mb-2 text-teal-600">Tools & Platforms</h3>
+        <p>Google Colab, Git, Tableau, VS Code, Jupyter</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-md card fade-in">
+        <h3 class="text-xl font-semibold mb-2 text-teal-600">Cloud & Deployment</h3>
+        <p>Google Cloud (Firebase), Docker (basic)</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+     
+
+  <!-- Experience Section -->
+  <section id="experience" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <h2 class="text-3xl font-bold text-center mb-12 fade-in">Experience</h2>
+      <div class="space-y-12">
+        
+        <div class="card fade-in">
+          <h3 class="text-2xl font-semibold text-teal-600">Data Science and AIML | YBI Foundation</h3>
+          <p class="text-gray-600">2025 </p>
+          <ul class="list-disc list-inside mt-4 space-y-2">
+            <li>Completed a Data Science & Machine Learning internship focused on real-world model building and validation.</li>
+            <li>Worked on data preprocessing, feature engineering, and implementing ML algorithms for prediction tasks.</li>
+            <li>Developed and tested ML models using Python, TensorFlow, and related tools to solve practical problems.</li>
+            <li>Gained hands-on experience in deploying models and presenting results with clear performance insights.</li>
+          </ul>
+        </div>
+        <div class="card fade-in">
+        <!-- 
+          <h3 class="text-2xl font-semibold text-teal-600">Data Science and AIML | YBI Foundation</h3>
+          <p class="text-gray-600">2025</p>
+          <ul class="list-disc list-inside mt-4 space-y-2">
+            <li>Completed a Data Science & Machine Learning internship focused on real-world model building and validation.</li>
+            <li>Worked on data preprocessing, feature engineering, and implementing ML algorithms for prediction tasks.</li>
+            <li>Developed and tested ML models using Python, TensorFlow, and related tools to solve practical problems.</li>
+            <li>Gained hands-on experience in deploying models and presenting results with clear performance insights.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+-->
+
+  <!-- Projects Section -->
+  
+<!-- Projects Section -->
+<section id="projects" class="py-16 pattern-bg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-center mb-12 fade-in">Projects</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <!-- From Resume -->
+      <div class="bg-white p-6 rounded-lg shadow-md card fade-in">
+        <h3 class="text-xl font-semibold text-teal-600">Job Portal Web Application</h3>
+        <p class="mt-2">Processed real-time vibration signals, applied FFT and ML models (RF, XGBoost, LSTM) for predictive maintenance and anomaly detection. Built dashboards for actionable insights.</p>
+        <a href="https://github.com/adi204A" target="_blank" class="text-teal-500 hover:underline mt-4 inline-block">View on GitHub</a>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-md card fade-in">
+        <h3 class="text-xl font-semibold text-teal-600">Video Calling Application</h3>
+        <p class="mt-2">Developed a real-time video calling web application using React.js
+integrated with ZEGOCLOUD SDK, enabling seamless peer-to-peer communication with features like
+secure connection, responsive UI, and smooth media streaming.</p>
+        <a href="https://github.com/adi204A" target="_blank" class="text-teal-500 hover:underline mt-4 inline-block">View on GitHub</a>
+      </div>
+
+
+      <!-- This is an HTML comment 
+      <div class="bg-white p-6 rounded-lg shadow-md card fade-in">
+        <h3 class="text-xl font-semibold text-teal-600">Tooth Abnormality Detection</h3>
+        <p class="mt-2">Developed YOLOv8-based detection for dental anomalies (decay, black stains). Trained on 244 images, achieving mAP50 of 82.2% (decay) and 57.8% (black stains).</p>
+        <a href="https://github.com/mauryag113/Teeth-Abnormility-Detection" target="_blank" class="text-teal-500 hover:underline mt-4 inline-block">View on GitHub</a>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-md card fade-in">
+        <h3 class="text-xl font-semibold text-teal-600">Breast Cancer Detection</h3>
+        <p class="mt-2">Built a classification model using ML/DL techniques to detect breast cancer from medical datasets. Achieved high accuracy and provided explainable insights for clinical use.</p>
+        <a href="https://github.com/mauryag113" target="_blank" class="text-teal-500 hover:underline mt-4 inline-block">View on GitHub</a>
+      </div>
+-->
+      <!--
+
+      <!-- From Earlier Website 
+      <div class="bg-white p-6 rounded-lg shadow-md card fade-in">
+        <h3 class="text-xl font-semibold text-teal-600">Remaining Useful Life (RUL) of Pump Components</h3>
+        <p class="mt-2">Developed ML algorithms to estimate RUL of centrifugal pump components with real-time health monitoring.</p>
+        <a href="https://github.com/mauryag113" target="_blank" class="text-teal-500 hover:underline mt-4 inline-block">View on GitHub</a>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-md card fade-in">
+        <h3 class="text-xl font-semibold text-teal-600">Human Induced Load (GAN)</h3>
+        <p class="mt-2">Designed a GAN-based model to calculate human-induced load using W-GAN and W-GAN-GP for stability.</p>
+        <a href="https://github.com/mauryag113" target="_blank" class="text-teal-500 hover:underline mt-4 inline-block">View on GitHub</a>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-md card fade-in">
+        <h3 class="text-xl font-semibold text-teal-600">Brain Cancer Detection</h3>
+        <p class="mt-2">Developed a CNN-based model for brain cancer detection using MRI images, achieving 99.5% accuracy.</p>
+        <a href="https://github.com/mauryag113" target="_blank" class="text-teal-500 hover:underline mt-4 inline-block">View on GitHub</a>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-md card fade-in">
+        <h3 class="text-xl font-semibold text-teal-600">Multimodal AI Diagnostic Assistant</h3>
+        <p class="mt-2">Integrated CT and X-ray image models for detecting chest and abdominal conditions using CNNs. Enabled real-time diagnostic dashboard with explainable AI.</p>
+        <a href="https://github.com/mauryag113" target="_blank" class="text-teal-500 hover:underline mt-4 inline-block">View on GitHub</a>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-md card fade-in">
+        <h3 class="text-xl font-semibold text-teal-600">LLM-Powered Medical Report Generator</h3>
+        <p class="mt-2">Built an agentic AI system using RAG pipelines and LLMs to generate clinical reports based on diagnostic outputs with verified medical literature context.</p>
+        <a href="https://github.com/mauryag113" target="_blank" class="text-teal-500 hover:underline mt-4 inline-block">View on GitHub</a>
+      </div>
+
+      <div class="bg-white p-6 rounded-lg shadow-md card fade-in">
+        <h3 class="text-xl font-semibold text-teal-600">AI-Powered Stock Trend Prediction</h3>
+        <p class="mt-2">Developed an LSTM-based model for multi-stock forecasting. Integrated LLMs for news sentiment analysis using a RAG pipeline for better market insights.</p>
+        <a href="https://github.com/mauryag113" target="_blank" class="text-teal-500 hover:underline mt-4 inline-block">View on GitHub</a>
+      </div>
+    -->
+
+    </div>
+  </div>
+</section>
+
+
+  
+  <!-- About Section -->
+  <!-- (Your provided About Section goes here exactly as you wrote it) -->
+
+  <!-- Skills Section -->
+  <!-- (Your provided Skills Section goes here exactly as you wrote it) -->
+
+  <!-- Experience Section -->
+  <!-- (Your provided Experience Section goes here exactly as you wrote it) -->
+
+  <!-- Projects Section -->
+  <!-- (Your provided Projects Section goes here exactly as you wrote it) -->
+
+  <!-- Achievements & Certifications Section -->
+  <section id="achievements" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-center mb-12 fade-in">Achievements & Certifications</h2>
+      <ul class="list-disc list-inside space-y-3 text-lg fade-in">
+        <li>🎓Completed multiple global certifications in top universities.</li>
+        <li>⭐ 5 Stars in <strong>Python</strong> & ⭐⭐ 4 Stars in <strong>SQL</strong> on HackerRank.</li>
+        <li>🎓 Data Analysis with Python – IBM SkillsBuild.</li>
+        <li>🎓 Basic Data Descriptors, Statical Distribution, and application to Bussiness Decisions – Rice University.</li>
+        <li>🎓 Build Classical Machine Learning Models – universities Of Toronto.</li>
+        <li>🎓 Data Science and Machine Learning – YBI Foundation.</li>
+        <li>🎓 Solutions Architecture Job Simulation – AWS - Forage.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="py-16 pattern-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-center mb-12 fade-in">📸 Gallery – Wall of Fame </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 fade-in">
+        <div class="bg-white p-4 rounded-lg shadow-md card">
+          <img src="ibm.png" alt="IBM Certificate" class="rounded-lg w-full h-64 object-cover">
+          <p class="mt-2 text-center font-medium">IBM – Data Analysis with Python</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-md card">
+          <img src="rice.png" alt="RICE UNIVERSITY Certificate" class="rounded-lg w-full h-64 object-cover">
+          <p class="mt-2 text-center font-medium">RICE UNIVERSITY - Basic Data Descriptors, Statistical Distributions, and Application to Business Decisions</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-md card">
+          <img src="ibm1.png" alt="IBM Certificate" class="rounded-lg w-full h-64 object-cover">
+          <p class="mt-2 text-center font-medium">IBM – Python for Data Science, AI & Development</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-md card">
+          <img src="ibm2.png" alt="IBM Certificate" class="rounded-lg w-full h-64 object-cover">
+          <p class="mt-2 text-center font-medium">IBM - What is Data Science</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-md card">
+          <img src="ibm4.png" alt="University of Michigan Cirtificate" class="rounded-lg w-full h-64 object-cover">
+          <p class="mt-2 text-center font-medium">University of Michigan - Python Basics </p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-md card">
+          <img src="ibm5.png" alt="Internshala Certificate" class="rounded-lg w-full h-64 object-cover">
+          <p class="mt-2 text-center font-medium">Classical ML model Learnining</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-md card">
+          <img src="ibm6.png" alt="YBI Certificate" class="rounded-lg w-full h-64 object-cover">
+          <p class="mt-2 text-center font-medium">YBI - Data Science and ML</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-md card">
+          <img src="ibm7.png" alt="aws Certificate" class="rounded-lg w-full h-64 object-cover">
+          <p class="mt-2 text-center font-medium">aws - Solutions Architecture Job Simulation</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-md card">
+          <img src="ibm8.png" alt="aws Certificate" class="rounded-lg w-full h-64 object-cover">
+          <p class="mt-2 text-center font-medium">TATA - Data Visualisation: Empowering Business with Effective Insights</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <!-- Contact Section -->
+  <section id="contact" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-center mb-12 fade-in">Contact</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="fade-in">
+          <h3 class="text-2xl font-semibold mb-4 text-teal-600">Get in Touch</h3>
+          <p class="mb-2">Email: <a href="mailto:iamabhit111@gmail.com" class="text-teal-500 hover:underline">iamabhit111@gmail.com</a></p>
+          <p class="mb-2">Phone: <a href="tel:+918528187710" class="text-teal-500 hover:underline">+91 8808758263</a></p>
+          <p class="mt-4">
+            <a href="https://www.linkedin.com/in/meabhitchauhan/" target="_blank" class="text-teal-500 hover:underline">LinkedIn</a> | 
+            <a href="https://github.com/adi204A" target="_blank" class="text-teal-500 hover:underline">GitHub</a>
+          </p>
+        </div>
+        <div class="fade-in">
+          <h3 class="text-2xl font-semibold mb-4 text-teal-600">Send a Message</h3>
+          <form id="contact-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" class="space-y-4">
+            <div>
+              <label for="name" class="block text-sm font-medium">Name</label>
+              <input type="text" id="name" name="name" class="w-full p-2 border rounded-lg focus:ring-teal-500 focus:border-teal-500" placeholder="Your Name" required>
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium">Email</label>
+              <input type="email" id="email" name="email" class="w-full p-2 border rounded-lg focus:ring-teal-500 focus:border-teal-500" placeholder="Your Email" required>
+            </div>
+            <div>
+              <label for="message" class="block text-sm font-medium">Message</label>
+              <textarea id="message" name="message" class="w-full p-2 border rounded-lg focus:ring-teal-500 focus:border-teal-500" rows="4" placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit" class="bg-teal-500 text-white px-6 py-2 rounded-lg hover:bg-teal-600">Send</button>
+          </form>
+          <p id="form-message">Thank you! Your message has been sent.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- (Your provided Contact Section goes here exactly as you wrote it) -->
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-gray-600">© 2026 Aditya Chauhan. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" title="Back to Top">↑</button>
+
+  <!-- JavaScript -->
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    // Fade-in on scroll
+    const fadeIns = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    fadeIns.forEach(element => observer.observe(element));
+    // Form submission
+    const form = document.getElementById('contact-form');
+    const formMessage = document.getElementById('form-message');
+    if (form) {
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const formData = new FormData(form);
+        try {
+          const response = await fetch(form.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
+          if (response.ok) { form.reset(); formMessage.style.display = 'block'; setTimeout(() => { formMessage.style.display = 'none'; }, 5000); }
+          else alert('Error sending message. Please try again later.');
+        } catch (error) { alert('Error sending message. Please try again later.'); }
+      });
+    }
+    // Back to top
+    const backToTopButton = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => { backToTopButton.style.display = window.scrollY > 300 ? 'block' : 'none'; });
+    backToTopButton.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
